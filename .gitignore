@@ -23,3 +23,6 @@ appsettings.Local.json
 # Database files
 *.mdf
 *.ldf
+
+# Generated ReleaseManager data
+releases.txt
