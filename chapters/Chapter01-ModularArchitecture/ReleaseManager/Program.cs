@@ -4,13 +4,13 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        Console.Write("Enter product name");
+        Console.Write("Enter product name: ");
         string ? productName = Console.ReadLine();
 
-        Console.Write("Enter release version");
+        Console.Write("Enter release version: ");
         string? version = Console.ReadLine();
 
-        Console.Write("Enter release description");
+        Console.Write("Enter release description: ");
         string? description = Console.ReadLine();
 
         if(string.IsNullOrWhiteSpace(productName)||
@@ -24,7 +24,7 @@ internal class Program
         string release = $"{productName} | {version} | {description}";
 
         File.AppendAllText(
-            "release.txt",
+            "releases.txt",
             release + Environment.NewLine
         );
 
