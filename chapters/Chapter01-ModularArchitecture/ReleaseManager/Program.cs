@@ -4,8 +4,11 @@ internal class Program
 {
     static void Main(string[] args)
     {
+        ReleaseStorage storage= new ReleaseStorage("release.txt");
+        ReleaseService service = new ReleaseService(storage);
+
         Console.Write("Enter product name: ");
-        string ? productName = Console.ReadLine();
+        string? productName = Console.ReadLine();
 
         Console.Write("Enter release version: ");
         string? version = Console.ReadLine();
@@ -13,21 +16,19 @@ internal class Program
         Console.Write("Enter release description: ");
         string? description = Console.ReadLine();
 
-        if(string.IsNullOrWhiteSpace(productName)||
-            string.IsNullOrWhiteSpace(version) ||
-            string.IsNullOrWhiteSpace(description))
-        {
-            Console.WriteLine("All fields are required");
-            return;
-        }
-
-        string release = $"{productName} | {version} | {description}";
-
-        File.AppendAllText(
-            "releases.txt",
-            release + Environment.NewLine
+        bool success = service.CreateRelease(
+            productName,
+            version,
+            description
         );
 
-        Console.WriteLine("Release saved successfully");
+        if(success)
+        {
+            Console.WriteLine("Release saved succesfully");
+        }
+        else
+        {
+            Console.WriteLine("All fields are required");
+        }
     }
 }
