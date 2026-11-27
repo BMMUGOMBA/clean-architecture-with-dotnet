@@ -1,4 +1,4 @@
-namespace ReleaseManager;
+namespace ReleaseManager.Persistence;
 
 public class Release
 {

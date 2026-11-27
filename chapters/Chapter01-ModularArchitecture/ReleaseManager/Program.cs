@@ -1,4 +1,8 @@
-﻿namespace ReleaseManager;
+﻿using ReleaseManager.Business;
+using ReleaseManager.Persistence;
+
+
+namespace ReleaseManager;
 
 internal class Program
 {

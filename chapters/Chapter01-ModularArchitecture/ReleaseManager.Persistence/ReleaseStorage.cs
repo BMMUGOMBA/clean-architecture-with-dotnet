@@ -1,4 +1,4 @@
-using ReleaseManager;
+namespace ReleaseManager.Persistence;
 
 public class ReleaseStorage
 {

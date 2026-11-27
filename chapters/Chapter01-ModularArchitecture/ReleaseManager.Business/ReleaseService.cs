@@ -1,4 +1,6 @@
-namespace ReleaseManager;
+
+using ReleaseManager.Persistence;
+namespace ReleaseManager.Business;
 
 public class ReleaseService
 {
