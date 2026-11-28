@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReleaseManager.Business", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReleaseManager.Persistence", "ReleaseManager.Persistence\ReleaseManager.Persistence.csproj", "{51EA5EA5-2B16-478C-AD5F-C9CDFE7FDAB6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReleaseManager.Domain", "ReleaseManager.Domain\ReleaseManager.Domain.csproj", "{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{51EA5EA5-2B16-478C-AD5F-C9CDFE7FDAB6}.Release|x64.Build.0 = Release|Any CPU
 		{51EA5EA5-2B16-478C-AD5F-C9CDFE7FDAB6}.Release|x86.ActiveCfg = Release|Any CPU
 		{51EA5EA5-2B16-478C-AD5F-C9CDFE7FDAB6}.Release|x86.Build.0 = Release|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Debug|x64.Build.0 = Debug|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Debug|x86.Build.0 = Debug|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Release|x64.ActiveCfg = Release|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Release|x64.Build.0 = Release|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Release|x86.ActiveCfg = Release|Any CPU
+		{778AA615-F5F3-47CC-B3EE-C2B9BEB6DEAA}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

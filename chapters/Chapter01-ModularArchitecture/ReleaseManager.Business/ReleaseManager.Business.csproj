@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ReleaseManager.Persistence\ReleaseManager.Persistence.csproj" />
+    <ProjectReference Include="..\ReleaseManager.Domain\ReleaseManager.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

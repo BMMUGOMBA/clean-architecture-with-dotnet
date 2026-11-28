@@ -1,4 +1,5 @@
 
+using ReleaseManager.Domain;
 using ReleaseManager.Persistence;
 namespace ReleaseManager.Business;
 

@@ -1,3 +1,5 @@
+using ReleaseManager.Domain;
+
 namespace ReleaseManager.Persistence;
 
 public class ReleaseStorage
