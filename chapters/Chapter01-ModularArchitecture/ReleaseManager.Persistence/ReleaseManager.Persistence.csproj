@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ReleaseManager.Domain\ReleaseManager.Domain.csproj" />
+    <ProjectReference Include="..\ReleaseManager.Business\ReleaseManager.Business.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

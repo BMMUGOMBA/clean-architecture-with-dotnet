@@ -1,4 +1,5 @@
 ﻿using ReleaseManager.Business;
+using ReleaseManager.Business.Abstractions;
 using ReleaseManager.Persistence;
 
 
@@ -8,7 +9,7 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        ReleaseStorage storage= new ReleaseStorage("release.txt");
+        IReleaseStorage storage= new ReleaseStorage("release.txt");
         ReleaseService service = new ReleaseService(storage);
 
         Console.Write("Enter product name: ");

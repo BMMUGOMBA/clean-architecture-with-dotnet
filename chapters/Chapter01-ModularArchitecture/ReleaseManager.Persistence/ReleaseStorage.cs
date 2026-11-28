@@ -1,24 +1,26 @@
+
 using ReleaseManager.Domain;
+using ReleaseManager.Business.Abstractions;
 
 namespace ReleaseManager.Persistence;
 
-public class ReleaseStorage
+public class ReleaseStorage : IReleaseStorage
 {
-    private readonly string _filepath;
+    private readonly string _filePath;
 
-    public ReleaseStorage(string filepath)
+    public ReleaseStorage(string filePath)
     {
-        _filepath = filepath;
+        _filePath = filePath;
     }
 
     public void Save(Release release)
     {
-        string content = $"{release.ProductName} |" +
-                         $"{release.Version} |" +
+        string content = $"{release.ProductName} | " +
+                         $"{release.Version} | " +
                          $"{release.Description}";
 
         File.AppendAllText(
-            _filepath,
+            _filePath,
             content + Environment.NewLine
         );
     }

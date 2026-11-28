@@ -1,12 +1,14 @@
 
 using ReleaseManager.Domain;
-using ReleaseManager.Persistence;
+using ReleaseManager.Business.Abstractions;
+
 namespace ReleaseManager.Business;
 
 public class ReleaseService
 {
-    private readonly ReleaseStorage _storage;
-    public ReleaseService(ReleaseStorage storage)
+    private readonly IReleaseStorage _storage;
+
+    public ReleaseService(IReleaseStorage storage)
     {
         _storage = storage;
     }
