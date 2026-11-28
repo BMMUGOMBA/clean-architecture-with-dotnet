@@ -1,6 +1,7 @@
 ﻿using ReleaseManager.Business;
 using ReleaseManager.Business.Abstractions;
 using ReleaseManager.Persistence;
+using ReleaseManager.Domain;
 
 
 namespace ReleaseManager;
@@ -10,6 +11,9 @@ internal class Program
     static void Main(string[] args)
     {
         IReleaseStorage storage= new ReleaseStorage("release.txt");
+        //IReleaseStorage storage = new InMemoryReleaseStorage();
+        //InMemoryReleaseStorage storage = new InMemoryReleaseStorage();
+        
         ReleaseService service = new ReleaseService(storage);
 
         Console.Write("Enter product name: ");
@@ -35,5 +39,17 @@ internal class Program
         {
             Console.WriteLine("All fields are required");
         }
+
+       /* Console.WriteLine();
+        Console.WriteLine("Stored releases:");
+
+        foreach (Release release in storage.GetAll())
+        {
+            Console.WriteLine(
+                $"{release.ProductName} | " +
+                $"{release.Version} | " +
+                $"{release.Description}"
+            );
+        }*/
     }
 }
