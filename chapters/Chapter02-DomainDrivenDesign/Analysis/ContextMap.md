@@ -130,4 +130,4 @@ Preliminary strategic design.
 
 The proposed boundaries, relationships and deployment recommendation are supplementary educational hypotheses.
 
-They do not represent a verified reconstruction of the original Project Renoir architecture.
+They do not represent a verified reconstruction of the original Project Renoir architecture.gi
