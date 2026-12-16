@@ -1,8 +1,23 @@
+using TransactionFeeCalculator.Core.Policies;
+
 namespace TransactionFeeCalculator.Core;
 
 public class FeeCalculator
 {
-    private const decimal FeeRate = 0.02m;
+    private readonly IFeePolicy _feePolicy;
+    public FeeCalculator()
+        : this(new PercentageFeePolicy(0.02m))
+    {
+        
+    }
+
+     public FeeCalculator(IFeePolicy feePolicy)
+    {
+        _feePolicy = feePolicy
+            ?? throw new ArgumentNullException(
+                nameof(feePolicy)
+            );
+    }
 
     public decimal CalculateFee(decimal amount)
     {
@@ -14,7 +29,7 @@ public class FeeCalculator
             );
         }
 
-        decimal fee = amount * FeeRate;
+        decimal fee = _feePolicy.Calculate(amount);
 
         return Math.Round(
             fee,
