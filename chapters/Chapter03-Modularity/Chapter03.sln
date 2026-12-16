@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransactionFeeCalculator.Co
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransactionFeeCalculator.Tests", "TransactionFeeCalculator.Tests\TransactionFeeCalculator.Tests.csproj", "{9128C620-F9DC-4709-968E-9731776EB86D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransactionFeeCalculator.Api", "TransactionFeeCalculator.Api\TransactionFeeCalculator.Api.csproj", "{CF225AF8-D63A-4755-8D8E-2855E39E186A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{9128C620-F9DC-4709-968E-9731776EB86D}.Release|x64.Build.0 = Release|Any CPU
 		{9128C620-F9DC-4709-968E-9731776EB86D}.Release|x86.ActiveCfg = Release|Any CPU
 		{9128C620-F9DC-4709-968E-9731776EB86D}.Release|x86.Build.0 = Release|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Debug|x64.Build.0 = Debug|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Debug|x86.Build.0 = Debug|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Release|x64.ActiveCfg = Release|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Release|x64.Build.0 = Release|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Release|x86.ActiveCfg = Release|Any CPU
+		{CF225AF8-D63A-4755-8D8E-2855E39E186A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
