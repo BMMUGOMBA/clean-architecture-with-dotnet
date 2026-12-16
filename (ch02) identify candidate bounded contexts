@@ -1,0 +1,158 @@
+[1mdiff --git a/chapters/Chapter02-DomainDrivenDesign/Analysis/BoundedContexts.md b/chapters/Chapter02-DomainDrivenDesign/Analysis/BoundedContexts.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..938dd62[m
+[1m--- /dev/null[m
+[1m+++ b/chapters/Chapter02-DomainDrivenDesign/Analysis/BoundedContexts.md[m
+[36m@@ -0,0 +1,151 @@[m
+[32m+[m[32m# Bounded Contexts — Project Renoir[m
+[32m+[m
+[32m+[m[32m## 1. Purpose[m
+[32m+[m
+[32m+[m[32mIdentify candidate business model boundaries based on the initial domain analysis and Ubiquitous Language.[m
+[32m+[m
+[32m+[m[32mEach context should have clearly defined responsibilities, consistent terminology and controlled relationships with other contexts.[m
+[32m+[m
+[32m+[m[32m## 2. Product Management Context[m
+[32m+[m
+[32m+[m[32m### Responsibility[m
+[32m+[m
+[32m+[m[32mManage the identity, descriptive information and lifecycle of software products.[m
+[32m+[m
+[32m+[m[32m### Candidate domain concepts[m
+[32m+[m
+[32m+[m[32m- Product[m
+[32m+[m[32m- Product identity[m
+[32m+[m[32m- Product description[m
+[32m+[m[32m- Product status[m
+[32m+[m
+[32m+[m[32m### Candidate operations[m
+[32m+[m
+[32m+[m[32m- Register Product[m
+[32m+[m[32m- Update Product Details[m
+[32m+[m[32m- Archive Product[m
+[32m+[m
+[32m+[m[32m## 3. Release Management Context[m
+[32m+[m
+[32m+[m[32m### Responsibility[m
+[32m+[m
+[32m+[m[32mManage software releases and their associated release documentation.[m
+[32m+[m
+[32m+[m[32m### Candidate domain concepts[m
+[32m+[m
+[32m+[m[32m- Release[m
+[32m+[m[32m- Version[m
+[32m+[m[32m- Release Notes[m
+[32m+[m[32m- Release Status[m
+[32m+[m
+[32m+[m[32m### Candidate operations[m
+[32m+[m
+[32m+[m[32m- Create Release[m
+[32m+[m[32m- Revise Release Notes[m
+[32m+[m[32m- Approve Release[m
+[32m+[m[32m- Publish Release[m
+[32m+[m[32m- Archive Release[m
+[32m+[m
+[32m+[m[32m## 4. Roadmap Management Context[m
+[32m+[m
+[32m+[m[32m### Responsibility[m
+[32m+[m
+[32m+[m[32mManage future product developments and planned delivery targets.[m
+[32m+[m
+[32m+[m[32m### Candidate domain concepts[m
+[32m+[m
+[32m+[m[32m- Roadmap[m
+[32m+[m[32m- Roadmap Item[m
+[32m+[m[32m- Milestone[m
+[32m+[m[32m- Planned Feature[m
+[32m+[m
+[32m+[m[32m### Candidate operations[m
+[32m+[m
+[32m+[m[32m- Create Roadmap Item[m
+[32m+[m[32m- Update Roadmap Item[m
+[32m+[m[32m- Establish Milestone[m
+[32m+[m[32m- Complete Roadmap Item[m
+[32m+[m
+[32m+[m[32m## 5. Contributor Management Context[m
+[32m+[m
+[32m+[m[32m### Responsibility[m
+[32m+[m
+[32m+[m[32mManage contributors and their participation in software products.[m
+[32m+[m
+[32m+[m[32m### Candidate domain concepts[m
+[32m+[m
+[32m+[m[32m- Contributor[m
+[32m+[m[32m- Contribution[m
+[32m+[m[32m- Contributor Assignment[m
+[32m+[m
+[32m+[m[32m### Candidate operations[m
+[32m+[m
+[32m+[m[32m- Register Contributor[m
+[32m+[m[32m- Assign Contributor[m
+[32m+[m[32m- Remove Contributor Assignment[m
+[32m+[m
+[32m+[m[32m## 6. Access Management Context[m
+[32m+[m
+[32m+[m[32m### Responsibility[m
+[32m+[m
+[32m+[m[32mManage user roles and permissions associated with application operations.[m
+[32m+[m
+[32m+[m[32m### Candidate domain concepts[m
+[32m+[m
+[32m+[m[32m- User[m
+[32m+[m[32m- Role[m
+[32m+[m[32m- Permission[m
+[32m+[m
+[32m+[m[32m### Candidate operations[m
+[32m+[m
+[32m+[m[32m- Assign Role[m
+[32m+[m[32m- Grant Permission[m
+[32m+[m[32m- Revoke Permission[m
+[32m+[m[32m- Evaluate Access[m
+[32m+[m
+[32m+[m[32m## 7. Semantic ambiguities[m
+[32m+[m
+[32m+[m[32m| Term | Potential ambiguity |[m
+[32m+[m[32m|---|---|[m
+[32m+[m[32m| Product | May represent a complete model or a reference to a product in another context. |[m
+[32m+[m[32m| User | May represent an authenticated identity, contributor or product consumer. |[m
+[32m+[m[32m| Contributor | May represent a product participant rather than a security identity. |[m
+[32m+[m[32m| Role | May represent a business responsibility or a security permission grouping. |[m
+[32m+[m[32m| Version | May represent release identification or a technical versioning value. |[m
+[32m+[m
+[32m+[m[32m## 8. Shared Kernel considerations[m
+[32m+[m
+[32m+[m[32mNo Shared Kernel has been established.[m
+[32m+[m
+[32m+[m[32mShared business concepts must demonstrate consistent meaning and coordinated ownership before being extracted into a shared model.[m
+[32m+[m
+[32m+[m[32m## 9. External integration considerations[m
+[32m+[m
+[32m+[m[32mExternal systems should be evaluated for integration through controlled contracts and Anti-Corruption Layers.[m
+[32m+[m
+[32m+[m[32mNo specific external integrations have yet been confirmed.[m
+[32m+[m
+[32m+[m[32m## 10. Architectural decisions[m
+[32m+[m
+[32m+[m[32m- Business boundaries are identified before deployment boundaries.[m
+[32m+[m[32m- No microservice architecture has been selected.[m
+[32m+[m[32m- Contexts may initially be implemented within a modular monolith.[m
+[32m+[m[32m- Avoid premature abstraction of concepts that have different business meanings.[m
+[32m+[m[32m- Context-specific models should remain independent where justified.[m
+[32m+[m
+[32m+[m[32m## 11. Open questions[m
+[32m+[m
+[32m+[m[32m1. Should Product Management and Release Management be separate contexts?[m
+[32m+[m[32m2. Should Release Notes belong to Release Management or a distinct documentation context?[m
+[32m+[m[32m3. Does Roadmap Management have an independent business model?[m
+[32m+[m[32m4. Should Contributor Management and Access Management remain separate?[m
+[32m+[m[32m5. Which contexts own the authoritative representations of shared business concepts?[m
+[32m+[m[32m6. Which business operations require communication between contexts?[m
+[32m+[m
+[32m+[m[32m## 12. Status[m
+[32m+[m
+[32m+[m[32mPreliminary strategic design.[m
+[32m+[m
+[32m+[m[32mThese candidate contexts, concepts and workflows are educational hypotheses requiring validation against actual requirements and the original Project Renoir implementation.[m
+[32m+[m
+[32m+[m[32mContext relationships will be addressed in ContextMap.md.[m
+\ No newline at end of file[m
