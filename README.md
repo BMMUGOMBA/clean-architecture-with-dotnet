@@ -50,6 +50,31 @@ Project Renoir — a software product documentation, release management and road
 - Publication year: 2024
 - Reference repository: https://github.com/Youbiquitous/project-renoir
 
+## 11. Project dependencies
+
+```mermaid
+flowchart TD
+    Console[Console Application]
+    Tests[xUnit Tests]
+    Core[Core Library]
+    Calculator[FeeCalculator]
+    Interface[IFeePolicy]
+    Percentage[PercentageFeePolicy]
+    Fixed[FixedFeePolicy]
+    Free[NoFeePolicy]
+    Tiered[TieredFeePolicy]
+
+    Console --> Core
+    Tests --> Core
+    Core --> Calculator
+    Calculator --> Interface
+
+    Percentage -. implements .-> Interface
+    Fixed -. implements .-> Interface
+    Free -. implements .-> Interface
+    Tiered -. implements .-> Interface
+```
+
 ## Status
 
 Learning and development in progress.
