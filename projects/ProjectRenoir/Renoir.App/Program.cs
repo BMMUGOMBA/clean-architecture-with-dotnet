@@ -14,6 +14,8 @@ builder.Services.AddScoped<
     IProductCatalogService,
     DemoProductCatalogService>();
 
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -32,18 +34,27 @@ app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-if(app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
 {
+    app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/openapi/v1.json",
+            "Project Renoir API v1");
+    });
+
     app.MapControllers();
-    app.MapGet("api/status", () =>
+
+    app.MapGet("/api/status", () =>
     {
         return Results.Ok(new
         {
             Application = "Project Renoir",
             Status = "Running"
-            
         });
     });
-}    
+}
 
 app.Run();

@@ -23,15 +23,19 @@ public class ProductsController :ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<ProductSummaryDto> GetProduct(int id)
+[ProducesResponseType(
+    typeof(ProductSummaryDto),
+    StatusCodes.Status200OK)]
+[ProducesResponseType(StatusCodes.Status404NotFound)]
+public ActionResult<ProductSummaryDto> GetProduct(int id)
+{
+    var product = _productService.GetProductById(id);
+
+    if (product is null)
     {
-        var product = _productService.GetProductById(id);
-
-        if (product is null)
-        {
-            return NotFound();
-        }
-
-        return Ok(product);
+        return NotFound();
     }
+
+    return Ok(product);
+}
 }
