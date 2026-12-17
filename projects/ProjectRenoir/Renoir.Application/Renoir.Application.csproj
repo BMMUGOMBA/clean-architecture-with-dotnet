@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Renoir.Domain\Renoir.Domain.csproj" />
+    <ProjectReference Include="..\Renoir.Infrastructure\Renoir.Infrastructure.csproj" />
+    <ProjectReference Include="..\Renoir.Persistence\Renoir.Persistence.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
