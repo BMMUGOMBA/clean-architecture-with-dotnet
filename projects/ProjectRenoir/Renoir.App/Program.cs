@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddControllers();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -23,5 +25,19 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+if(app.Environment.IsDevelopment())
+{
+    app.MapControllers();
+    app.MapGet("api/status", () =>
+    {
+        return Results.Ok(new
+        {
+            Application = "Project Renoir",
+            Status = "Running"
+            
+        });
+    });
+}    
 
 app.Run();
