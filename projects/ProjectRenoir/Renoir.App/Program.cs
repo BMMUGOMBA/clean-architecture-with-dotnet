@@ -1,3 +1,5 @@
+using Renoir.Application.Interfaces;
+using Renoir.Application.Services;
 using Renoir.App.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +9,10 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<
+    IProductCatalogService,
+    DemoProductCatalogService>();
 
 var app = builder.Build();
 
