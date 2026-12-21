@@ -3,6 +3,7 @@ using Renoir.Application.Services;
 using Renoir.App.Components;
 using Renoir.Application.Settings;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Caching.Memory;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,9 +16,20 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<
     IProductCatalogService,
     DemoProductCatalogService>();
+builder.Services.AddMemoryCache();
+
 builder.Services.AddScoped<
-    IDocumentCatalogService,
     DemoDocumentCatalogService>();
+
+builder.Services.AddScoped<IDocumentCatalogService>(
+    serviceProvider =>
+        new CachedDocumentCatalogService(
+            serviceProvider.GetRequiredService<
+                DemoDocumentCatalogService>(),
+            serviceProvider.GetRequiredService<
+                IMemoryCache>()
+        )
+);
 
 builder.Services.AddScoped<
     IProductMembershipStore,
