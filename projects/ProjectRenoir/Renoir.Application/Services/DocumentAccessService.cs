@@ -6,6 +6,7 @@ using Renoir.Application.Queries;
 using Renoir.Application.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Renoir.Application.Exceptions;
 
 namespace Renoir.Application.Services;
 
@@ -73,8 +74,20 @@ public sealed class DocumentAccessService
         );
     }
 
-    var documents = _documentService
+    IReadOnlyList<DocumentDto> documents;
+
+try
+{
+    documents = _documentService
         .GetDocumentsByProductId(productId);
+}
+catch (TimeoutException exception)
+{
+    throw new DocumentCatalogUnavailableException(
+        "The document catalogue is temporarily unavailable.",
+        exception
+    );
+}
 
     _logger.LogInformation(
         "Retrieved {DocumentCount} documents for product {ProductId}",
