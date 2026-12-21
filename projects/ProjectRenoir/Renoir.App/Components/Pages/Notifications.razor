@@ -1,0 +1,118 @@
+@page "/notifications"
+@rendermode InteractiveServer
+
+@using Microsoft.AspNetCore.SignalR.Client
+@using Microsoft.AspNetCore.Hosting
+@using Microsoft.Extensions.Hosting
+@using Renoir.Application.Interfaces
+
+@inject NavigationManager Navigation
+@inject IWebHostEnvironment HostEnvironment
+@inject IDocumentNotificationService NotificationService
+
+@implements IAsyncDisposable
+
+<PageTitle>Renoir Notifications</PageTitle>
+
+<h1>Real-Time Notifications</h1>
+
+@if (HostEnvironment.IsDevelopment())
+{
+    <p>Connection status: @_status</p>
+
+    <p>Notifications received: @_notificationCount</p>
+
+    <button class="btn btn-primary"
+            disabled="@(!_connected)"
+            @onclick="SendNotification">
+        Send Demo Notification
+    </button>
+
+    <hr />
+
+    <h4>Latest notification</h4>
+
+    <p>@_latestMessage</p>
+}
+else
+{
+    <p>The notification demonstration is unavailable.</p>
+}
+
+@code {
+    private HubConnection? _connection;
+
+    private bool _connected;
+
+    private string _status = "Connecting...";
+
+    private int _notificationCount;
+
+    private string _latestMessage =
+        "No notifications received.";
+
+    protected override async Task OnAfterRenderAsync(
+        bool firstRender)
+    {
+        if (!firstRender ||
+            !HostEnvironment.IsDevelopment())
+        {
+            return;
+        }
+
+        _connection = new HubConnectionBuilder()
+            .WithUrl(
+                Navigation.ToAbsoluteUri(
+                    "/hubs/document-notifications"
+                )
+            )
+            .Build();
+
+        _connection.On<string>(
+            "DemoNotification",
+            message => InvokeAsync(() =>
+            {
+                _latestMessage = message;
+
+                _notificationCount++;
+
+                StateHasChanged();
+            })
+        );
+
+        try
+        {
+            await _connection.StartAsync();
+
+            _connected = true;
+
+            _status = "Connected";
+        }
+        catch (Exception)
+        {
+            _status = "Connection failed";
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task SendNotification()
+    {
+        if (!HostEnvironment.IsDevelopment() ||
+            !_connected)
+        {
+            return;
+        }
+
+        await NotificationService
+            .NotifyDocumentsChangedAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_connection is not null)
+        {
+            await _connection.DisposeAsync();
+        }
+    }
+}

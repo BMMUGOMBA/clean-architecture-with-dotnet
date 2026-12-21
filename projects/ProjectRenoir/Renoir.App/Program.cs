@@ -4,6 +4,8 @@ using Renoir.App.Components;
 using Renoir.Application.Settings;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Caching.Memory;
+using Renoir.App.Hubs;
+using Renoir.App.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,11 +60,21 @@ builder.Services.AddSingleton<DocumentQuerySettings>(
         .Value
 );
 
+builder.Services.AddSignalR();
+
+builder.Services.AddScoped<
+    IDocumentNotificationService,
+    SignalRDocumentNotificationService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
-{
+{   
+     app.MapHub<DocumentNotificationHub>(
+        "/hubs/document-notifications"
+    );
+    
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
