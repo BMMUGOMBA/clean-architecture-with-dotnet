@@ -1,6 +1,8 @@
 using Renoir.Application.Interfaces;
 using Renoir.Application.Services;
 using Renoir.App.Components;
+using Renoir.Application.Settings;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +28,23 @@ builder.Services.AddScoped<PermissionEvaluationService>();
 builder.Services.AddScoped<DocumentAccessService>();
 
 builder.Services.AddOpenApi();
+
+builder.Services
+    .AddOptions<DocumentQuerySettings>()
+    .Bind(builder.Configuration.GetSection(
+        DocumentQuerySettings.SectionName))
+    .Validate(
+        settings => settings.MaxSummaryResults >= 1 &&
+                    settings.MaxSummaryResults <= 1000,
+        "MaxSummaryResults must be between 1 and 1000."
+    )
+    .ValidateOnStart();
+
+builder.Services.AddSingleton<DocumentQuerySettings>(
+    serviceProvider => serviceProvider
+        .GetRequiredService<IOptions<DocumentQuerySettings>>()
+        .Value
+);
 
 var app = builder.Build();
 

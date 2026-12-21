@@ -4,6 +4,7 @@ using Renoir.Application.Tests.TestDoubles;
 using Renoir.Domain.AccessControl;
 using Renoir.Domain.Documents;
 using Renoir.Application.Queries;
+using Renoir.Application.Settings;
 using Xunit;
 
 namespace Renoir.Application.Tests;
@@ -319,5 +320,47 @@ public void GetDocumentSummariesForUser_NoDocuments_ReturnsEmpty()
     Assert.Empty(result.Documents);
 
     Assert.Equal(1, documentService.CallCount);
+}
+//Test our configurable behaviour
+[Fact]
+public void GetDocumentSummariesForUser_RespectsConfiguredLimit()
+{
+    // Arrange
+    var membership = new ProductMembership(
+        "USER-001",
+        1,
+        ProductRole.Owner
+    );
+
+    var membershipStore =
+        new StubProductMembershipStore(membership);
+
+    var documentService =
+        new DemoDocumentCatalogService();
+
+    var settings = new DocumentQuerySettings
+    {
+        MaxSummaryResults = 1
+    };
+
+    var service = new DocumentAccessService(
+        membershipStore,
+        new PermissionEvaluationService(),
+        documentService,
+        settings
+    );
+
+    var query = new DocumentListQuery(1);
+
+    // Act
+    var result = service.GetDocumentSummariesForUser(
+        "USER-001",
+        query
+    );
+
+    // Assert
+    Assert.True(result.IsAllowed);
+
+    Assert.Single(result.Documents);
 }
 }

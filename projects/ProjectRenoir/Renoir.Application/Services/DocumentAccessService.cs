@@ -3,6 +3,7 @@ using Renoir.Application.Interfaces;
 using Renoir.Domain.AccessControl;
 using Renoir.Application.Mappings;
 using Renoir.Application.Queries;
+using Renoir.Application.Settings;
 
 namespace Renoir.Application.Services;
 
@@ -13,16 +14,22 @@ public sealed class DocumentAccessService
     private readonly PermissionEvaluationService _permissionService;
 
     private readonly IDocumentCatalogService _documentService;
+    private readonly int _maxSummaryResults;
 
     public DocumentAccessService(
-        IProductMembershipStore membershipStore,
-        PermissionEvaluationService permissionService,
-        IDocumentCatalogService documentService)
-    {
-        _membershipStore = membershipStore;
-        _permissionService = permissionService;
-        _documentService = documentService;
-    }
+    IProductMembershipStore membershipStore,
+    PermissionEvaluationService permissionService,
+    IDocumentCatalogService documentService,
+    DocumentQuerySettings? settings = null)
+{
+    _membershipStore = membershipStore;
+    _permissionService = permissionService;
+    _documentService = documentService;
+
+    settings ??= new DocumentQuerySettings();
+
+    _maxSummaryResults = settings.MaxSummaryResults;
+}
 
     public DocumentListResult GetDocumentsForUser(
         string userId,
@@ -75,8 +82,9 @@ public sealed class DocumentAccessService
     }
 
     var summaries = result.Documents
-        .Select(DocumentMapper.ToSummary)
-        .ToList();
+    .Take(_maxSummaryResults)
+    .Select(DocumentMapper.ToSummary)
+    .ToList();
 
     return new DocumentSummaryListResult(
         true,
