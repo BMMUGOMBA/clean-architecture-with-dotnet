@@ -1,6 +1,8 @@
 using Renoir.Application.DTOs;
 using Renoir.Application.Interfaces;
 using Renoir.Domain.AccessControl;
+using Renoir.Application.Mappings;
+using Renoir.Application.Queries;
 
 namespace Renoir.Application.Services;
 
@@ -54,4 +56,31 @@ public sealed class DocumentAccessService
             documents
         );
     }
+
+    public DocumentSummaryListResult GetDocumentSummariesForUser(
+    string userId,
+    DocumentListQuery query)
+{
+    var result = GetDocumentsForUser(
+        userId,
+        query.ProductId
+    );
+
+    if (!result.IsAllowed)
+    {
+        return new DocumentSummaryListResult(
+            false,
+            Array.Empty<DocumentSummaryDto>()
+        );
+    }
+
+    var summaries = result.Documents
+        .Select(DocumentMapper.ToSummary)
+        .ToList();
+
+    return new DocumentSummaryListResult(
+        true,
+        summaries
+    );
+}
 }
