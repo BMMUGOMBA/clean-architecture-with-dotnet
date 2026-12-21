@@ -13,6 +13,9 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<
     IProductCatalogService,
     DemoProductCatalogService>();
+builder.Services.AddScoped<
+    IDocumentCatalogService,
+    DemoDocumentCatalogService>();
 
 builder.Services.AddOpenApi();
 
