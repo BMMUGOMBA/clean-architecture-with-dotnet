@@ -17,6 +17,14 @@ builder.Services.AddScoped<
     IDocumentCatalogService,
     DemoDocumentCatalogService>();
 
+builder.Services.AddScoped<
+    IProductMembershipStore,
+    DemoProductMembershipStore>();
+
+builder.Services.AddScoped<PermissionEvaluationService>();
+
+builder.Services.AddScoped<DocumentAccessService>();
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
