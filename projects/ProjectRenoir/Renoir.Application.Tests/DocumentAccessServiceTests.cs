@@ -3,6 +3,7 @@ using Renoir.Application.Services;
 using Renoir.Application.Tests.TestDoubles;
 using Renoir.Domain.AccessControl;
 using Renoir.Domain.Documents;
+using Renoir.Application.Queries;
 using Xunit;
 
 namespace Renoir.Application.Tests;
@@ -192,6 +193,124 @@ public void GetDocumentsForUser_NoDocuments_ReturnsAllowedEmptyResult()
     var result = service.GetDocumentsForUser(
         "USER-001",
         1
+    );
+
+    // Assert
+    Assert.True(result.IsAllowed);
+
+    Assert.Empty(result.Documents);
+
+    Assert.Equal(1, documentService.CallCount);
+}
+
+[Fact]
+public void GetDocumentSummariesForUser_Authorized_ReturnsSummaries()
+{
+    // Arrange
+    var membership = new ProductMembership(
+        "USER-001",
+        1,
+        ProductRole.Owner
+    );
+
+    var membershipStore =
+        new StubProductMembershipStore(membership);
+
+    var documentService =
+        new DemoDocumentCatalogService();
+
+    var service = new DocumentAccessService(
+        membershipStore,
+        new PermissionEvaluationService(),
+        documentService
+    );
+
+    var query = new DocumentListQuery(1);
+
+    // Act
+    var result = service.GetDocumentSummariesForUser(
+        "USER-001",
+        query
+    );
+
+    // Assert
+    Assert.True(result.IsAllowed);
+
+    Assert.Equal(2, result.Documents.Count);
+
+    Assert.All(
+        result.Documents,
+        document => Assert.Equal(1, document.ProductId)
+    );
+
+    Assert.Contains(
+        result.Documents,
+        document => document.Id == 1 &&
+                    document.ItemCount == 2
+    );
+}
+//Test unauthorized summary retrieval
+[Fact]
+public void GetDocumentSummariesForUser_Unauthorized_ReturnsDenied()
+{
+    // Arrange
+    var membershipStore =
+        new StubProductMembershipStore(null);
+
+    var documentService =
+        new SpyDocumentCatalogService();
+
+    var service = new DocumentAccessService(
+        membershipStore,
+        new PermissionEvaluationService(),
+        documentService
+    );
+
+    var query = new DocumentListQuery(1);
+
+    // Act
+    var result = service.GetDocumentSummariesForUser(
+        "USER-999",
+        query
+    );
+
+    // Assert
+    Assert.False(result.IsAllowed);
+
+    Assert.Empty(result.Documents);
+
+    Assert.Equal(0, documentService.CallCount);
+}
+///Test an authorized empty collection
+/// 
+[Fact]
+public void GetDocumentSummariesForUser_NoDocuments_ReturnsEmpty()
+{
+    // Arrange
+    var membership = new ProductMembership(
+        "USER-001",
+        1,
+        ProductRole.Viewer
+    );
+
+    var membershipStore =
+        new StubProductMembershipStore(membership);
+
+    var documentService =
+        new SpyDocumentCatalogService();
+
+    var service = new DocumentAccessService(
+        membershipStore,
+        new PermissionEvaluationService(),
+        documentService
+    );
+
+    var query = new DocumentListQuery(1);
+
+    // Act
+    var result = service.GetDocumentSummariesForUser(
+        "USER-001",
+        query
     );
 
     // Assert
