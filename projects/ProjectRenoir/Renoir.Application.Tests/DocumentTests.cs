@@ -409,4 +409,118 @@ public void Modify_NonDraftDocument_ThrowsException(
         document.Status
     );
 }
+
+[Fact]
+public void EditItem_ExistingItem_UpdatesProperties()
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Original description."
+    );
+
+    document.EditItem(
+        1,
+        DocumentItemType.InternalFeature,
+        "Updated description."
+    );
+
+    var item = Assert.Single(document.Items);
+
+    Assert.Equal(1, item.Id);
+
+    Assert.Equal(
+        DocumentItemType.InternalFeature,
+        item.Type
+    );
+
+    Assert.Equal(
+        "Updated description.",
+        item.Description
+    );
+}
+[Fact]
+public void EditItem_UnknownItem_ThrowsException()
+{
+    var document = CreateDocument();
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.EditItem(
+            99,
+            DocumentItemType.BugFix,
+            "Updated description."
+        )
+    );
+
+    Assert.Empty(document.Items);
+}
+[Fact]
+public void EditItem_InvalidDescription_PreservesOriginalItem()
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Original description."
+    );
+
+    Assert.Throws<ArgumentException>(
+        () => document.EditItem(
+            1,
+            DocumentItemType.NewFeature,
+            ""
+        )
+    );
+
+    var item = Assert.Single(document.Items);
+
+    Assert.Equal(
+        "Original description.",
+        item.Description
+    );
+
+    Assert.Equal(
+        DocumentItemType.BugFix,
+        item.Type
+    );
+}
+[Theory]
+[InlineData(false)]
+[InlineData(true)]
+public void EditItem_NonDraftDocument_ThrowsException(
+    bool archive)
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Original description."
+    );
+
+    document.Publish();
+
+    if (archive)
+    {
+        document.Archive();
+    }
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.EditItem(
+            1,
+            DocumentItemType.NewFeature,
+            "Updated description."
+        )
+    );
+
+    var item = Assert.Single(document.Items);
+
+    Assert.Equal(
+        "Original description.",
+        item.Description
+    );
+}
 }

@@ -146,4 +146,31 @@ public void Archive()
 
     Status = DocumentStatus.Archived;
 }
+
+public void EditItem(
+    int itemId,
+    DocumentItemType type,
+    string description)
+{
+    EnsureDraft();
+
+    int index = _items.FindIndex(
+        item => item.Id == itemId
+    );
+
+    if (index == -1)
+    {
+        throw new InvalidOperationException(
+            "The requested document item does not exist."
+        );
+    }
+
+    var updatedItem = new DocumentItem(
+        itemId,
+        type,
+        description
+    );
+
+    _items[index] = updatedItem;
+}
 }
