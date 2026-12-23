@@ -1,83 +1,112 @@
 using Renoir.Application.DTOs;
 using Renoir.Application.Interfaces;
+using Renoir.Application.Mappings;
 using Renoir.Domain.Documents;
 
 namespace Renoir.Application.Services;
 
-public sealed class DemoDocumentCatalogService : IDocumentCatalogService
+public sealed class DemoDocumentCatalogService
+    : IDocumentCatalogService
 {
-    private readonly List<DocumentDto> _documents = new()
-    {
-        new DocumentDto(
-            1,
-            1,
-            "Merchant Portal v1.2.0",
-            DocumentType.ReleaseNote,
-            DocumentStatus.Published,
-            new DateOnly(2026, 12, 21),
-            new List<DocumentItemDto>
-            {
-                new(
-                    1,
-                    DocumentItemType.BugFix,
-                    "Fixed login timeout issue."
-                ),
-                new(
-                    2,
-                    DocumentItemType.NewFeature,
-                    "Introduced transaction reporting."
-                )
-            }
-        ),
+    private readonly IReadOnlyList<Document> _documents =
+        CreateDocuments();
 
-        new DocumentDto(
+    private static IReadOnlyList<Document> CreateDocuments()
+    {
+        // Document 1: Merchant Portal Release Notes
+
+        var merchantRelease = Document.CreateReleaseNote(
+            1,
+            1,
+            new DocumentTitle("Merchant Portal v1.2.0"),
+            new DateOnly(2026, 12, 21)
+        );
+
+        merchantRelease.AddItem(
+            1,
+            DocumentItemType.BugFix,
+            "Fixed login timeout issue."
+        );
+
+        merchantRelease.AddItem(
+            2,
+            DocumentItemType.NewFeature,
+            "Introduced transaction reporting."
+        );
+
+        merchantRelease.Publish();
+
+        // Document 2: Merchant Portal Roadmap
+
+        var merchantRoadmap = Document.CreateRoadmap(
             2,
             1,
-            "Merchant Portal v1.3.0 Roadmap",
-            DocumentType.Roadmap,
-            DocumentStatus.Draft,
-            new DateOnly(2027, 1, 15),
-            new List<DocumentItemDto>
-            {
-                new(
-                    3,
-                    DocumentItemType.Requirement,
-                    "Introduce multi-factor authentication."
-                )
-            }
-        ),
+            new DocumentTitle("Merchant Portal v1.3.0 Roadmap"),
+            new DateOnly(2027, 1, 15)
+        );
 
-        new DocumentDto(
+        merchantRoadmap.AddItem(
+            3,
+            DocumentItemType.Requirement,
+            "Introduce multi-factor authentication."
+        );
+
+        // Document 3: RES Ticketing Release Notes
+
+        var ticketingRelease = Document.CreateReleaseNote(
             3,
             2,
-            "RES Ticketing v2.0.0",
-            DocumentType.ReleaseNote,
-            DocumentStatus.Published,
-            new DateOnly(2026, 12, 21),
-            new List<DocumentItemDto>
-            {
-                new(
-                    4,
-                    DocumentItemType.NewFeature,
-                    "Introduced automated ticket assignment."
-                )
-            }
-        )
-    };
-    
-    public IReadOnlyList<DocumentDto> GetDocumentsByProductId(int productId)
+            new DocumentTitle("RES Ticketing v2.0.0"),
+            new DateOnly(2026, 12, 21)
+        );
+
+        ticketingRelease.AddItem(
+            4,
+            DocumentItemType.NewFeature,
+            "Introduced automated ticket assignment."
+        );
+
+        ticketingRelease.Publish();
+
+        // These are demonstration records, not new
+        // publication operations requiring notification.
+
+        merchantRelease.ClearDomainEvents();
+        ticketingRelease.ClearDomainEvents();
+
+        return new List<Document>
+        {
+            merchantRelease,
+            merchantRoadmap,
+            ticketingRelease
+        }.AsReadOnly();
+    }
+
+    public IReadOnlyList<DocumentDto> GetDocumentsByProductId(
+        int productId)
     {
         return _documents
             .Where(document => document.ProductId == productId)
-            .ToList();
+            .Select(DocumentMapper.ToDto)
+            .ToList()
+            .AsReadOnly();
     }
 
-    public DocumentDto?  GetDocumentById(int productId, int documentId)
+    public DocumentDto? GetDocumentById(
+        int productId,
+        int documentId)
     {
-        return _documents.FirstOrDefault(
-            document => 
-                document.ProductId == productId && 
+        var document = _documents.FirstOrDefault(
+            document =>
+                document.ProductId == productId &&
                 document.Id == documentId
         );
+
+        if (document is null)
+        {
+            return null;
+        }
+
+        return DocumentMapper.ToDto(document);
     }
 }
