@@ -5,6 +5,7 @@ using Renoir.Domain.AccessControl;
 using Renoir.Domain.Documents;
 using Renoir.Application.Queries;
 using Renoir.Application.Settings;
+
 using Xunit;
 
 namespace Renoir.Application.Tests;

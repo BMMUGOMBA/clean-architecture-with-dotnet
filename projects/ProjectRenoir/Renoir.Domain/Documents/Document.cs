@@ -1,0 +1,82 @@
+namespace Renoir.Domain.Documents;
+
+public sealed class Document
+{
+    public int Id { get; }
+
+    public int ProductId { get; }
+
+    public DocumentTitle Title { get; private set; }
+
+    public DocumentType Type { get; }
+
+    public DocumentStatus Status { get; private set; }
+
+    public DateOnly ReleaseDate { get; private set; }
+
+    public Document(
+        int id,
+        int productId,
+        DocumentTitle title,
+        DocumentType type,
+        DateOnly releaseDate)
+    {
+        if (id <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(id)
+            );
+        }
+
+        if (productId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(productId)
+            );
+        }
+
+        ArgumentNullException.ThrowIfNull(title);
+
+        if (!Enum.IsDefined(type))
+        {
+            throw new ArgumentException(
+                "Invalid document type.",
+                nameof(type)
+            );
+        }
+
+        Id = id;
+        ProductId = productId;
+        Title = title;
+        Type = type;
+        ReleaseDate = releaseDate;
+
+        Status = DocumentStatus.Draft;
+    }
+
+    public void Rename(DocumentTitle title)
+    {
+        ArgumentNullException.ThrowIfNull(title);
+
+        EnsureDraft();
+
+        Title = title;
+    }
+
+    public void Reschedule(DateOnly releaseDate)
+    {
+        EnsureDraft();
+
+        ReleaseDate = releaseDate;
+    }
+
+    private void EnsureDraft()
+    {
+        if (Status != DocumentStatus.Draft)
+        {
+            throw new InvalidOperationException(
+                "Only draft documents can be modified."
+            );
+        }
+    }
+}
