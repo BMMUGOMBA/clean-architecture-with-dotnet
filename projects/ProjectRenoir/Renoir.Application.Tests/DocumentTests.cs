@@ -7,7 +7,7 @@ public class DocumentTests
 {
     private static Document CreateDocument()
     {
-        return new Document(
+        return Document.CreateDraft(
             1,
             1,
             new DocumentTitle("Merchant Portal"),
@@ -84,7 +84,7 @@ public class DocumentTests
         int productId)
     {
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => new Document(
+            () => Document.CreateDraft(
                 id,
                 productId,
                 new DocumentTitle("Test Document"),
@@ -98,7 +98,7 @@ public class DocumentTests
     public void Constructor_InvalidType_ThrowsException()
     {
         Assert.Throws<ArgumentException>(
-            () => new Document(
+            () => Document.CreateDraft(
                 1,
                 1,
                 new DocumentTitle("Test Document"),
@@ -541,7 +541,7 @@ public void Equals_DifferentIds_ReturnsFalse()
 {
     var first = CreateDocument();
 
-    var second = new Document(
+    var second = Document.CreateDraft(
         2,
         1,
         first.Title,
@@ -601,5 +601,60 @@ public void HashSet_DuplicateIdentity_StoresOneDocument()
     };
 
     Assert.Single(documents);
+}
+
+[Fact]
+public void CreateReleaseNote_CreatesDraftReleaseNote()
+{
+    var document = Document.CreateReleaseNote(
+        1,
+        1,
+        new DocumentTitle("Merchant Portal Release"),
+        new DateOnly(2027, 1, 15)
+    );
+
+    Assert.Equal(
+        DocumentType.ReleaseNote,
+        document.Type
+    );
+
+    Assert.Equal(
+        DocumentStatus.Draft,
+        document.Status
+    );
+}
+
+[Fact]
+public void CreateRoadmap_CreatesDraftRoadmap()
+{
+    var document = Document.CreateRoadmap(
+        2,
+        1,
+        new DocumentTitle("Merchant Portal Roadmap"),
+        new DateOnly(2027, 6, 1)
+    );
+
+    Assert.Equal(
+        DocumentType.Roadmap,
+        document.Type
+    );
+
+    Assert.Equal(
+        DocumentStatus.Draft,
+        document.Status
+    );
+}
+
+[Fact]
+public void CreateReleaseNote_NullTitle_ThrowsException()
+{
+    Assert.Throws<ArgumentNullException>(
+        () => Document.CreateReleaseNote(
+            1,
+            1,
+            null!,
+            new DateOnly(2027, 1, 15)
+        )
+    );
 }
 }

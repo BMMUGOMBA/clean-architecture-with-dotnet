@@ -14,7 +14,7 @@ public sealed class Document : IEquatable<Document>
 
     public DateOnly ReleaseDate { get; private set; }
 
-    public Document(
+    private Document(
         int id,
         int productId,
         DocumentTitle title,
@@ -202,5 +202,49 @@ public static bool operator !=(
     Document? right)
 {
     return !(left == right);
+}
+
+public static Document CreateDraft(
+    int id,
+    int productId,
+    DocumentTitle title,
+    DocumentType type,
+    DateOnly releaseDate)
+{
+    return new Document(
+        id,
+        productId,
+        title,
+        type,
+        releaseDate
+    );
+}
+public static Document CreateReleaseNote(
+    int id,
+    int productId,
+    DocumentTitle title,
+    DateOnly releaseDate)
+{
+    return CreateDraft(
+        id,
+        productId,
+        title,
+        DocumentType.ReleaseNote,
+        releaseDate
+    );
+}
+public static Document CreateRoadmap(
+    int id,
+    int productId,
+    DocumentTitle title,
+    DateOnly plannedReleaseDate)
+{
+    return CreateDraft(
+        id,
+        productId,
+        title,
+        DocumentType.Roadmap,
+        plannedReleaseDate
+    );
 }
 }
