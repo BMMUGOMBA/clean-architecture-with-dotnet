@@ -230,4 +230,183 @@ public void RemoveItem_UnknownItem_ReturnsFalse()
 
     Assert.False(result);
 }
+[Fact]
+public void Publish_DocumentWithItems_ChangesStatus()
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Fixed login issue."
+    );
+
+    document.Publish();
+
+    Assert.Equal(
+        DocumentStatus.Published,
+        document.Status
+    );
+}
+[Fact]
+public void Publish_EmptyDocument_ThrowsException()
+{
+    var document = CreateDocument();
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.Publish()
+    );
+
+    Assert.Equal(
+        DocumentStatus.Draft,
+        document.Status
+    );
+}
+[Fact]
+public void Archive_PublishedDocument_ChangesStatus()
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Test item."
+    );
+
+    document.Publish();
+
+    document.Archive();
+
+    Assert.Equal(
+        DocumentStatus.Archived,
+        document.Status
+    );
+}
+[Fact]
+public void Archive_DraftDocument_ThrowsException()
+{
+    var document = CreateDocument();
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.Archive()
+    );
+
+    Assert.Equal(
+        DocumentStatus.Draft,
+        document.Status
+    );
+}
+[Fact]
+public void Publish_AlreadyPublished_ThrowsException()
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Test item."
+    );
+
+    document.Publish();
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.Publish()
+    );
+
+    Assert.Equal(
+        DocumentStatus.Published,
+        document.Status
+    );
+}
+[Fact]
+public void Archive_AlreadyArchived_ThrowsException()
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Test item."
+    );
+
+    document.Publish();
+
+    document.Archive();
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.Archive()
+    );
+
+    Assert.Equal(
+        DocumentStatus.Archived,
+        document.Status
+    );
+}
+[Theory]
+[InlineData(false)]
+[InlineData(true)]
+public void Modify_NonDraftDocument_ThrowsException(
+    bool archive)
+{
+    var document = CreateDocument();
+
+    document.AddItem(
+        1,
+        DocumentItemType.BugFix,
+        "Original item."
+    );
+
+    document.Publish();
+
+    if (archive)
+    {
+        document.Archive();
+    }
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.Rename(
+            new DocumentTitle("Changed Title")
+        )
+    );
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.Reschedule(
+            new DateOnly(2027, 6, 1)
+        )
+    );
+
+    Assert.Throws<InvalidOperationException>(
+        () => document.AddItem(
+            2,
+            DocumentItemType.NewFeature,
+            "Another item."
+        )
+    );
+
+    Assert.Throws<InvalidOperationException>(
+        () =>
+        {
+            document.RemoveItem(1);
+        }
+    );
+
+    Assert.Single(document.Items);
+
+    Assert.Equal(
+        "Merchant Portal",
+        document.Title.Value
+    );
+
+    Assert.Equal(
+        new DateOnly(2027, 1, 15),
+        document.ReleaseDate
+    );
+
+    Assert.Equal(
+        archive
+            ? DocumentStatus.Archived
+            : DocumentStatus.Published,
+        document.Status
+    );
+}
 }

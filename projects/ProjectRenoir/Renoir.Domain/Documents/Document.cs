@@ -122,4 +122,28 @@ public sealed class Document
 
         return removedCount > 0;
     }
+    public void Publish()
+{
+    EnsureDraft();
+
+    if (_items.Count == 0)
+    {
+        throw new InvalidOperationException(
+            "A document must contain at least one item."
+        );
+    }
+
+    Status = DocumentStatus.Published;
+}
+public void Archive()
+{
+    if (Status != DocumentStatus.Published)
+    {
+        throw new InvalidOperationException(
+            "Only published documents can be archived."
+        );
+    }
+
+    Status = DocumentStatus.Archived;
+}
 }
