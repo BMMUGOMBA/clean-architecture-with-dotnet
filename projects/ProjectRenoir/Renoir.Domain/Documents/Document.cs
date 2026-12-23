@@ -79,4 +79,47 @@ public sealed class Document
             );
         }
     }
+
+    private readonly List<DocumentItem> _items = new();
+
+    public IReadOnlyList<DocumentItem> Items =>
+        _items.AsReadOnly();
+
+    public void AddItem(
+    int itemId,
+    DocumentItemType type,
+        string description)
+    {
+        EnsureDraft();
+
+        bool itemExists = _items.Any(
+            item => item.Id == itemId
+        );
+
+        if (itemExists)
+        {
+            throw new InvalidOperationException(
+                "A document item with this ID already exists."
+            );
+        }
+
+        var item = new DocumentItem(
+            itemId,
+            type,
+            description
+        );
+
+        _items.Add(item);
+    }
+
+    public bool RemoveItem(int itemId)
+    {
+        EnsureDraft();
+
+        int removedCount = _items.RemoveAll(
+            item => item.Id == itemId
+        );
+
+        return removedCount > 0;
+    }
 }
