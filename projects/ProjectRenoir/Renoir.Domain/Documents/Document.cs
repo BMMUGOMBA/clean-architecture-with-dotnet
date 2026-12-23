@@ -1,3 +1,4 @@
+using Renoir.Domain.Events;
 namespace Renoir.Domain.Documents;
 
 public sealed class Document : IEquatable<Document>
@@ -122,7 +123,7 @@ public sealed class Document : IEquatable<Document>
 
         return removedCount > 0;
     }
-    public void Publish()
+public void Publish()
 {
     EnsureDraft();
 
@@ -134,6 +135,10 @@ public sealed class Document : IEquatable<Document>
     }
 
     Status = DocumentStatus.Published;
+
+    _domainEvents.Add(
+        new DocumentPublished(Id, ProductId)
+    );
 }
 public void Archive()
 {
@@ -145,6 +150,10 @@ public void Archive()
     }
 
     Status = DocumentStatus.Archived;
+
+    _domainEvents.Add(
+        new DocumentArchived(Id, ProductId)
+    );
 }
 
 public void EditItem(
@@ -246,5 +255,14 @@ public static Document CreateRoadmap(
         DocumentType.Roadmap,
         plannedReleaseDate
     );
+}
+
+private readonly List<IDomainEvent> _domainEvents = new();
+public IReadOnlyList<IDomainEvent> DomainEvents =>
+    _domainEvents.AsReadOnly();
+
+public void ClearDomainEvents()
+{
+    _domainEvents.Clear();
 }
 }
