@@ -523,4 +523,83 @@ public void EditItem_NonDraftDocument_ThrowsException(
         item.Description
     );
 }
+[Fact]
+public void Equals_SameIdDifferentTitles_ReturnsTrue()
+{
+    var first = CreateDocument();
+
+    var second = CreateDocument();
+
+    second.Rename(
+        new DocumentTitle("Different Title")
+    );
+
+    Assert.Equal(first, second);
+}
+[Fact]
+public void Equals_DifferentIds_ReturnsFalse()
+{
+    var first = CreateDocument();
+
+    var second = new Document(
+        2,
+        1,
+        first.Title,
+        first.Type,
+        first.ReleaseDate
+    );
+
+    Assert.NotEqual(first, second);
+}
+[Fact]
+public void Equals_Null_ReturnsFalse()
+{
+    var document = CreateDocument();
+
+    Assert.False(
+        document.Equals((Document?)null)
+    );
+}
+[Fact]
+public void GetHashCode_SameIdentity_ReturnsSameHash()
+{
+    var first = CreateDocument();
+
+    var second = CreateDocument();
+
+    Assert.Equal(
+        first.GetHashCode(),
+        second.GetHashCode()
+    );
+}
+[Fact]
+public void EqualityOperators_SameIdentity_ReturnExpectedResults()
+{
+    var first = CreateDocument();
+
+    var second = CreateDocument();
+
+    Assert.True(first == second);
+
+    Assert.False(first != second);
+
+    Assert.False(
+        ReferenceEquals(first, second)
+    );
+}
+[Fact]
+public void HashSet_DuplicateIdentity_StoresOneDocument()
+{
+    var first = CreateDocument();
+
+    var second = CreateDocument();
+
+    var documents = new HashSet<Document>
+    {
+        first,
+        second
+    };
+
+    Assert.Single(documents);
+}
 }

@@ -1,6 +1,6 @@
 namespace Renoir.Domain.Documents;
 
-public sealed class Document
+public sealed class Document : IEquatable<Document>
 {
     public int Id { get; }
 
@@ -172,5 +172,35 @@ public void EditItem(
     );
 
     _items[index] = updatedItem;
+}
+public bool Equals(Document? other)
+{
+    return other is not null &&
+           Id == other.Id;
+}
+
+public override bool Equals(object? obj)
+{
+    return obj is Document other &&
+           Equals(other);
+}
+
+public override int GetHashCode()
+{
+    return Id.GetHashCode();
+}
+
+public static bool operator ==(
+    Document? left,
+    Document? right)
+{
+    return object.Equals(left, right);
+}
+
+public static bool operator !=(
+    Document? left,
+    Document? right)
+{
+    return !(left == right);
 }
 }
