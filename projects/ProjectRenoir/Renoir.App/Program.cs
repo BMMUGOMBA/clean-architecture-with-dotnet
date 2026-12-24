@@ -7,6 +7,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Renoir.App.Hubs;
 using Renoir.App.Services;
 using Renoir.Domain.Services;
+using Renoir.Application.Events;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -68,6 +69,12 @@ builder.Services.AddSignalR();
 builder.Services.AddScoped<
     IDocumentNotificationService,
     SignalRDocumentNotificationService>();
+
+builder.Services.AddSingleton<
+    IDomainEventHandler,
+    DocumentLifecycleLoggingHandler>();
+
+builder.Services.AddSingleton<DomainEventDispatcher>();
 
 var app = builder.Build();
 
