@@ -8,6 +8,7 @@ using Renoir.App.Hubs;
 using Renoir.App.Services;
 using Renoir.Domain.Services;
 using Renoir.Application.Events;
+using Renoir.Application.Features.Documents;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -76,6 +77,8 @@ builder.Services.AddSingleton<
 
 builder.Services.AddSingleton<DomainEventDispatcher>();
 builder.Services.AddScoped<DocumentPublicationService>();
+
+builder.Services.AddScoped<GetDocumentSummariesEndpoint>();
 
 var app = builder.Build();
 
