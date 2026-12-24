@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Caching.Memory;
 using Renoir.App.Hubs;
 using Renoir.App.Services;
+using Renoir.Domain.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,6 +60,8 @@ builder.Services.AddSingleton<DocumentQuerySettings>(
         .GetRequiredService<IOptions<DocumentQuerySettings>>()
         .Value
 );
+
+builder.Services.AddSingleton<ProductPermissionPolicy>();
 
 builder.Services.AddSignalR();
 

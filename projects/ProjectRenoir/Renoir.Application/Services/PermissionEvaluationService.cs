@@ -5,8 +5,19 @@ namespace Renoir.Application.Services;
 
 public sealed class PermissionEvaluationService
 {
-    private readonly ProductPermissionPolicy _policy =
-        new ProductPermissionPolicy();
+    private readonly ProductPermissionPolicy _policy;
+
+    public PermissionEvaluationService() : this (new ProductPermissionPolicy())
+    {
+        
+    }
+
+    public PermissionEvaluationService(ProductPermissionPolicy policy)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+
+        _policy =policy;
+    }
 
     public bool HasPermission(
         string userId,
