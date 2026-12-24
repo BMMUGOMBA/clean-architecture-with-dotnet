@@ -75,6 +75,7 @@ builder.Services.AddSingleton<
     DocumentLifecycleLoggingHandler>();
 
 builder.Services.AddSingleton<DomainEventDispatcher>();
+builder.Services.AddScoped<DocumentPublicationService>();
 
 var app = builder.Build();
 
