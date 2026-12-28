@@ -9,6 +9,7 @@ using Renoir.App.Services;
 using Renoir.Domain.Services;
 using Renoir.Application.Events;
 using Renoir.Application.Features.Documents;
+using Renoir.Application.Modules.AccessControl;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -79,6 +80,10 @@ builder.Services.AddSingleton<DomainEventDispatcher>();
 builder.Services.AddScoped<DocumentPublicationService>();
 
 builder.Services.AddScoped<GetDocumentSummariesEndpoint>();
+
+builder.Services.AddScoped<
+    IProductAccessModule,
+    ProductAccessModule>();
 
 var app = builder.Build();
 

@@ -9,6 +9,7 @@ using Renoir.Domain.Services;
 using Renoir.Persistence.Data;
 using Renoir.Persistence.Queries;
 using Renoir.Persistence.Repositories;
+using Renoir.Application.Modules.AccessControl;
 using Xunit;
 
 namespace Renoir.Application.Tests;
@@ -67,12 +68,15 @@ public class DocumentCqrsTests : IDisposable
             ProductRole.Owner
         );
 
-        var handler = new RenameDocumentCommandHandler(
-            _repository,
-            new StubProductMembershipStore(membership),
-            new ProductPermissionPolicy()
-        );
+        var accessModule = new ProductAccessModule(
+    new StubProductMembershipStore(membership),
+    new ProductPermissionPolicy()
+);
 
+var handler = new RenameDocumentCommandHandler(
+    _repository,
+    accessModule
+);
         var command = new RenameDocumentCommand(
             "USER-001",
             1,
@@ -109,11 +113,15 @@ public class DocumentCqrsTests : IDisposable
             ProductRole.Viewer
         );
 
-        var handler = new RenameDocumentCommandHandler(
-            _repository,
-            new StubProductMembershipStore(membership),
-            new ProductPermissionPolicy()
-        );
+        var accessModule = new ProductAccessModule(
+    new StubProductMembershipStore(membership),
+    new ProductPermissionPolicy()
+);
+
+var handler = new RenameDocumentCommandHandler(
+    _repository,
+    accessModule
+);
 
         var command = new RenameDocumentCommand(
             "USER-001",
@@ -151,11 +159,15 @@ public class DocumentCqrsTests : IDisposable
             ProductRole.Owner
         );
 
-        var handler = new RenameDocumentCommandHandler(
-            _repository,
-            new StubProductMembershipStore(membership),
-            new ProductPermissionPolicy()
-        );
+        var accessModule = new ProductAccessModule(
+    new StubProductMembershipStore(membership),
+    new ProductPermissionPolicy()
+);
+
+var handler = new RenameDocumentCommandHandler(
+    _repository,
+    accessModule
+);
 
         var command = new RenameDocumentCommand(
             "USER-001",

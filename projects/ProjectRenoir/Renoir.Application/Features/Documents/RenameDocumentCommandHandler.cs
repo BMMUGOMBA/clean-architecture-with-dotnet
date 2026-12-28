@@ -1,8 +1,7 @@
 using Renoir.Application.Commands;
-using Renoir.Application.Interfaces;
+using Renoir.Application.Modules.AccessControl;
 using Renoir.Domain.AccessControl;
 using Renoir.Domain.Documents;
-using Renoir.Domain.Services;
 
 namespace Renoir.Application.Features.Documents;
 
@@ -10,18 +9,14 @@ public sealed class RenameDocumentCommandHandler
 {
     private readonly IDocumentRepository _repository;
 
-    private readonly IProductMembershipStore _membershipStore;
-
-    private readonly ProductPermissionPolicy _permissionPolicy;
+    private readonly IProductAccessModule _accessModule;
 
     public RenameDocumentCommandHandler(
         IDocumentRepository repository,
-        IProductMembershipStore membershipStore,
-        ProductPermissionPolicy permissionPolicy)
+        IProductAccessModule accessModule)
     {
         _repository = repository;
-        _membershipStore = membershipStore;
-        _permissionPolicy = permissionPolicy;
+        _accessModule = accessModule;
     }
 
     public RenameDocumentResult Handle(
@@ -29,15 +24,9 @@ public sealed class RenameDocumentCommandHandler
     {
         ArgumentNullException.ThrowIfNull(command);
 
-        var membership = _membershipStore.FindMembership(
-            command.UserId,
-            command.ProductId
-        );
-
-        bool isAllowed = _permissionPolicy.HasPermission(
+        bool isAllowed = _accessModule.HasPermission(
             command.UserId,
             command.ProductId,
-            membership,
             ProductPermission.Write
         );
 
