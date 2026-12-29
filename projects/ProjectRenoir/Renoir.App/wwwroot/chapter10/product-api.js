@@ -1,4 +1,4 @@
-const PRODUCT_ENDPOINT = "/api/products";
+const PRODUCT_ENDPOINT = "/api/demo/products";
 
 export async function getProducts() {
     const response = await fetch(

@@ -13,17 +13,26 @@ using Renoir.Application.Modules.AccessControl;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ==========================================
+// SERVICE REGISTRATION
+// ==========================================
+
+// Razor Components
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+// API Controllers
 builder.Services.AddControllers();
 
+// Product Catalog
 builder.Services.AddScoped<
     IProductCatalogService,
     DemoProductCatalogService>();
+
+// Memory Cache
 builder.Services.AddMemoryCache();
 
+// Document Catalog
 builder.Services.AddScoped<
     DemoDocumentCatalogService>();
 
@@ -37,6 +46,7 @@ builder.Services.AddScoped<IDocumentCatalogService>(
         )
 );
 
+// Access Control
 builder.Services.AddScoped<
     IProductMembershipStore,
     DemoProductMembershipStore>();
@@ -45,8 +55,10 @@ builder.Services.AddScoped<PermissionEvaluationService>();
 
 builder.Services.AddScoped<DocumentAccessService>();
 
+// OpenAPI
 builder.Services.AddOpenApi();
 
+// Document Query Configuration
 builder.Services
     .AddOptions<DocumentQuerySettings>()
     .Bind(builder.Configuration.GetSection(
@@ -64,50 +76,88 @@ builder.Services.AddSingleton<DocumentQuerySettings>(
         .Value
 );
 
+// Domain Permission Policy
 builder.Services.AddSingleton<ProductPermissionPolicy>();
 
+// SignalR
 builder.Services.AddSignalR();
 
 builder.Services.AddScoped<
     IDocumentNotificationService,
     SignalRDocumentNotificationService>();
 
+// Domain Events
 builder.Services.AddSingleton<
     IDomainEventHandler,
     DocumentLifecycleLoggingHandler>();
 
 builder.Services.AddSingleton<DomainEventDispatcher>();
+
 builder.Services.AddScoped<DocumentPublicationService>();
 
+// Application Endpoints
 builder.Services.AddScoped<GetDocumentSummariesEndpoint>();
 
+// Application Modules
 builder.Services.AddScoped<
     IProductAccessModule,
     ProductAccessModule>();
 
+// ==========================================
+// BUILD APPLICATION
+// ==========================================
+
 var app = builder.Build();
+
+// ==========================================
+// HTTP REQUEST PIPELINE
+// ==========================================
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler(
+        "/Error",
+        createScopeForErrors: true
+    );
+
+    app.UseHsts();
+}
+
+app.UseStatusCodePagesWithReExecute(
+    "/not-found",
+    createScopeForStatusCodePages: true
+);
+
+app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{   
-     app.MapHub<DocumentNotificationHub>(
-        "/hubs/document-notifications"
-    );
-    
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
-app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
-
 app.UseAntiforgery();
 
+// ==========================================
+// ENDPOINT MAPPING
+// ==========================================
+
+// Static Assets
 app.MapStaticAssets();
+
+// API Controllers
+// Available in Development and Production
+app.MapControllers();
+
+// SignalR Hub
+// Available in Development and Production
+app.MapHub<DocumentNotificationHub>(
+    "/hubs/document-notifications"
+);
+
+// Razor Components
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+// ==========================================
+// DEVELOPMENT-ONLY ENDPOINTS
+// ==========================================
 
 if (app.Environment.IsDevelopment())
 {
@@ -117,10 +167,9 @@ if (app.Environment.IsDevelopment())
     {
         options.SwaggerEndpoint(
             "/openapi/v1.json",
-            "Project Renoir API v1");
+            "Project Renoir API v1"
+        );
     });
-
-    app.MapControllers();
 
     app.MapGet("/api/status", () =>
     {
@@ -131,6 +180,10 @@ if (app.Environment.IsDevelopment())
         });
     });
 }
+
+// ==========================================
+// CHAPTER 10: SERVER-SIDE RENDERING
+// ==========================================
 
 app.MapGet("/ch10/server-rendered", () =>
 {
@@ -164,6 +217,10 @@ app.MapGet("/ch10/server-rendered", () =>
     );
 });
 
+// ==========================================
+// CHAPTER 10: CLIENT-SIDE RENDERING API
+// ==========================================
+
 app.MapGet("/api/ch10/server-clock", () =>
 {
     return Results.Ok(new
@@ -172,5 +229,9 @@ app.MapGet("/api/ch10/server-clock", () =>
         Application = "Project Renoir"
     });
 });
+
+// ==========================================
+// START APPLICATION
+// ==========================================
 
 app.Run();
