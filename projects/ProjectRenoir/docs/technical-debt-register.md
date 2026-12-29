@@ -9,20 +9,23 @@ of Project Renoir.
 
 ## Technical Debt Register
 
-| ID     | Description                                             | Priority | Status       |
-| ------ | ------------------------------------------------------- | -------- | ------------ |
-| TD-001 | Reported SQLite dependency vulnerability                | High     | Open         |
-| TD-002 | Demo product catalogue implementation                   | Medium   | Open         |
-| TD-003 | Demo product membership storage                         | High     | Open         |
-| TD-004 | Production authentication and authorization integration | High     | Needs review |
-| TD-005 | HTTPS configuration                                     | Medium   | Needs review |
-| TD-006 | Synchronous persistence operations                      | Medium   | Needs review |
-| TD-007 | API integration test coverage                           | Medium   | Needs review |
-| TD-008 | Unused template classes                                 | Low      | Needs review |
-| TD-009 | Deployment configuration and secrets management         | High     | Needs review |
-| TD-010 | Architecture and API documentation                      | Medium   | Needs review |
+| ID     | Description                                             | Priority | Status             |
+| ------ | ------------------------------------------------------- | -------- | ------------------ |
+| TD-001 | Reported SQLite dependency vulnerability                | High     | Open               |
+| TD-002 | Demo product catalogue implementation                   | Medium   | Open               |
+| TD-003 | Demo product membership storage                         | High     | Open               |
+| TD-004 | Production authentication and authorization integration | High     | Needs review       |
+| TD-005 | HTTPS configuration                                     | Medium   | Needs review       |
+| TD-006 | Synchronous persistence operations                      | Medium   | Needs review       |
+| TD-007 | API integration test coverage                           | Medium   | Needs review       |
+| TD-008 | Unused template classes                                 | Low      | Needs review       |
+| TD-009 | Deployment configuration and secrets management         | High     | Needs review       |
+| TD-010 | Architecture and API documentation                      | Medium   | Needs review<br /> |
+| TD-011 | Application Layer depends on Infrastructure and Persistence | High | Open |
 
-## Technical Credit
+
+
+Technical Credit
 
 - Clean Architecture project structure.
 - Domain-driven design.
