@@ -51,3 +51,20 @@ Technical Credit
 5. Implement incremental improvements.
 6. Verify changes using automated tests.
 7. Record the resolution.
+
+## Technical Credit Improvements
+
+### TC-001: Automated Architecture Tests
+
+Four architecture tests protect the Domain and
+Application layers against prohibited dependencies.
+
+Benefits:
+
+- Prevents architectural regressions.
+- Enforces project dependency boundaries.
+- Identifies unnecessary project references.
+- Improves long-term maintainability.
+- Provides automated architecture verification.
+
+Related technical debt: TD-011.
