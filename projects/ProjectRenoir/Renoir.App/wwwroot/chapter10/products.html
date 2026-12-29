@@ -4,73 +4,48 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+          content="width=device-width, initial-scale=1.0">
 
     <title>Renoir Product Catalogue</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            color: #243447;
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        button {
-            background: #176b87;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        #productList {
-            display: grid;
-            gap: 16px;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
-        }
-
-        .product-card {
-            background: white;
-            border: 1px solid #dce3ea;
-            border-radius: 8px;
-            padding: 20px;
-        }
-
-        .product-card h2 {
-            margin-top: 0;
-            font-size: 20px;
-        }
-    </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Product Catalogue</h1>
+    <h1>Renoir Product Catalogue</h1>
 
-        <button id="refreshButton">
-            Refresh Products
+    <p>
+        Products retrieved from the Renoir REST API.
+    </p>
+
+    <button type="button" id="refreshButton">
+        Refresh Products
+    </button>
+
+    <hr>
+
+    <div>
+        <label for="productSearch">
+            Search products:
+        </label>
+
+        <input
+            type="search"
+            id="productSearch"
+            placeholder="Enter product name..."
+        />
+
+        <button type="button" id="clearSearch">
+            Clear
         </button>
-    </header>
+    </div>
+
+    <p id="productCount"></p>
 
     <p id="statusMessage" role="status"></p>
 
-    <main id="productList"></main>
+    <ul id="productList"></ul>
 
-    <script type="module" src="./products.js">
-    </script>
+    <script type="module" src="./products.js"></script>
 
 </body>
 </html>

@@ -6,14 +6,14 @@ export async function getProducts() {
         {
             method: "GET",
             headers: {
-                "Accept": "application/json"
+                Accept: "application/json"
             }
         }
     );
 
     if (!response.ok) {
         throw new Error(
-            `Request failed: HTTP ${response.status}`
+            `Request failed with status ${response.status}.`
         );
     }
 

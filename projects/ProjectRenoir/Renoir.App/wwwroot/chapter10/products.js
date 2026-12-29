@@ -1,5 +1,15 @@
 import { getProducts } from "./product-api.js";
 
+import {
+    setProducts,
+    getProductsFromState,
+    searchProducts
+} from "./product-state.js";
+
+// ==========================================
+// DOM REFERENCES
+// ==========================================
+
 const productList =
     document.getElementById("productList");
 
@@ -9,32 +19,82 @@ const statusMessage =
 const refreshButton =
     document.getElementById("refreshButton");
 
+const searchInput =
+    document.getElementById("productSearch");
+
+const clearSearchButton =
+    document.getElementById("clearSearch");
+
+const productCount =
+    document.getElementById("productCount");
+
+// ==========================================
+// RENDER PRODUCTS
+// ==========================================
+
 function renderProducts(products) {
     productList.replaceChildren();
 
-    for (const product of products) {
-        const card = document.createElement("article");
+    if (products.length === 0) {
+        const listItem =
+            document.createElement("li");
 
-        card.className = "product-card";
+        listItem.textContent =
+            "No matching products found.";
 
-        const title = document.createElement("h2");
+        productList.appendChild(listItem);
 
-        title.textContent =
+        return;
+    }
+
+    products.forEach(product => {
+        const listItem =
+            document.createElement("li");
+
+        const productName =
+            document.createElement("strong");
+
+        productName.textContent =
             product.name ??
             product.title ??
             "Unnamed Product";
 
-        const productId = document.createElement("p");
+        const productDetails =
+            document.createElement("p");
 
-        productId.textContent =
-            `Product ID: ${product.id ?? product.productId ?? "Unknown"}`;
+        productDetails.textContent =
+            `Product ID: ${product.id}`;
 
-        card.appendChild(title);
-        card.appendChild(productId);
+        listItem.appendChild(productName);
 
-        productList.appendChild(card);
-    }
+        listItem.appendChild(productDetails);
+
+        productList.appendChild(listItem);
+    });
 }
+
+// ==========================================
+// CLIENT-SIDE SEARCH
+// ==========================================
+
+function applySearch() {
+    const matchingProducts = searchProducts(
+        searchInput.value
+    );
+
+    renderProducts(matchingProducts);
+
+    const totalProducts =
+        getProductsFromState().length;
+
+    productCount.textContent =
+        `Showing ${matchingProducts.length} ` +
+        `of ${totalProducts} products`;
+}
+
+// ==========================================
+// LOAD PRODUCTS FROM API
+// ==========================================
 
 async function loadProducts() {
     refreshButton.disabled = true;
@@ -45,30 +105,52 @@ async function loadProducts() {
     try {
         const products = await getProducts();
 
-        renderProducts(products);
+        setProducts(products);
 
-        if (products.length === 0) {
-            statusMessage.textContent =
-                "No products available.";
-        } else {
-            statusMessage.textContent =
-                `${products.length} products loaded.`;
-        }
-    }
-    catch (error) {
-        productList.replaceChildren();
+        applySearch();
 
         statusMessage.textContent =
-            `Unable to load products: ${error.message}`;
+            "Products loaded successfully.";
+    }
+    catch (error) {
+        statusMessage.textContent =
+            `Failed to load products: ${error.message}`;
+
+        console.error(
+            "Product retrieval failed:",
+            error
+        );
     }
     finally {
         refreshButton.disabled = false;
     }
 }
 
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
+
 refreshButton.addEventListener(
     "click",
     loadProducts
 );
+
+searchInput.addEventListener(
+    "input",
+    applySearch
+);
+
+clearSearchButton.addEventListener(
+    "click",
+    () => {
+        searchInput.value = "";
+
+        applySearch();
+    }
+);
+
+// ==========================================
+// INITIAL PAGE LOAD
+// ==========================================
 
 loadProducts();
