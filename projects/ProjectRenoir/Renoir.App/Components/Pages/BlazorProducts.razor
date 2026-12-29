@@ -1,0 +1,134 @@
+@page "/chapter10/blazor-products"
+
+@using Renoir.Application.DTOs
+@using Renoir.Application.Interfaces
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+
+@rendermode Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer
+
+@inject IProductCatalogService ProductService
+
+<PageTitle>Renoir Blazor Products</PageTitle>
+
+<h1>Renoir Product Catalogue</h1>
+
+<p>Interactive Server Rendering with Blazor.</p>
+
+<button class="btn btn-primary"
+        @onclick="LoadProducts">
+
+    Refresh Products
+
+</button>
+
+<hr />
+
+<div class="mb-3">
+
+    <label for="productSearch">
+        Search products
+    </label>
+
+    <input id="productSearch"
+           class="form-control"
+           type="search"
+           placeholder="Enter product name..."
+           @bind="searchTerm"
+           @bind:event="oninput" />
+
+</div>
+
+<button class="btn btn-secondary"
+        @onclick="ClearSearch">
+
+    Clear Search
+
+</button>
+
+<hr />
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <p class="text-danger">
+        @errorMessage
+    </p>
+}
+else
+{
+    <p>
+        Showing @FilteredProducts.Count
+        of @products.Count products.
+    </p>
+
+    @if (FilteredProducts.Count == 0)
+    {
+        <p>No matching products found.</p>
+    }
+    else
+    {
+        <ul class="list-group">
+
+            @foreach (var product in FilteredProducts)
+            {
+                <li class="list-group-item"
+                    @key="product.Id">
+
+                    <strong>@product.Name</strong>
+
+                    <p>
+                        Product ID: @product.Id
+                    </p>
+
+                </li>
+            }
+
+        </ul>
+    }
+}
+
+@code {
+
+    private IReadOnlyList<ProductSummaryDto> products =
+        Array.Empty<ProductSummaryDto>();
+
+    private string searchTerm = string.Empty;
+
+    private string? errorMessage;
+
+    private IReadOnlyList<ProductSummaryDto>
+        FilteredProducts =>
+            products
+                .Where(product =>
+                    product.Name.Contains(
+                        searchTerm.Trim(),
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                )
+                .ToList();
+
+    protected override void OnInitialized()
+    {
+        LoadProducts();
+    }
+
+    private void LoadProducts()
+    {
+        try
+        {
+            products = ProductService.GetProducts();
+
+            errorMessage = null;
+        }
+        catch (Exception)
+        {
+            errorMessage =
+                "Unable to retrieve products.";
+        }
+    }
+
+    private void ClearSearch()
+    {
+        searchTerm = string.Empty;
+    }
+}
