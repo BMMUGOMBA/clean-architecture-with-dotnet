@@ -2,8 +2,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Renoir.Domain\Renoir.Domain.csproj" />
-    <ProjectReference Include="..\Renoir.Infrastructure\Renoir.Infrastructure.csproj" />
-    <ProjectReference Include="..\Renoir.Persistence\Renoir.Persistence.csproj" />
   </ItemGroup>
 
   <ItemGroup>

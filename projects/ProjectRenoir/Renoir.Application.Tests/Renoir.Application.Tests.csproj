@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Renoir.Application\Renoir.Application.csproj" />
+    <ProjectReference Include="..\Renoir.Persistence\Renoir.Persistence.csproj" />
   </ItemGroup>
 
 </Project>
