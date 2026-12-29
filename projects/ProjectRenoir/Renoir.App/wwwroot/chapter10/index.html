@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Renoir Client Rendering</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 24px;
+            background: #f4f6f8;
+        }
+
+        main {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #176b87;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            padding: 20px;
+            background: #eef2f6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1>Client-Side Rendering</h1>
+
+        <p>
+            Retrieve server data without reloading
+            the entire page.
+        </p>
+
+        <button id="refreshButton">
+            Retrieve Server Time
+        </button>
+
+        <p id="result" role="status">
+            Waiting for a request...
+        </p>
+    </main>
+
+    <script>
+        const button =
+            document.getElementById("refreshButton");
+
+        const result =
+            document.getElementById("result");
+
+        async function loadServerTime() {
+            button.disabled = true;
+            result.textContent = "Loading...";
+
+            try {
+                const response = await fetch(
+                    "/api/ch10/server-clock",
+                    { cache: "no-store" }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status}`
+                    );
+                }
+
+                const data = await response.json();
+
+                result.textContent =
+                    `Server time: ${data.utc}`;
+            }
+            catch (error) {
+                result.textContent =
+                    `Request failed: ${error.message}`;
+            }
+            finally {
+                button.disabled = false;
+            }
+        }
+
+        button.addEventListener(
+            "click",
+            loadServerTime
+        );
+    </script>
+
+</body>
+</html>
